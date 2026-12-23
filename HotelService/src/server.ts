@@ -7,6 +7,9 @@ import v2Router from './routers/v2/index.router';
 import { genericErrorHandler } from './middlewares/index.middleware';
 import logger from './config/logger.config';
 import { attachCorrelationMiddleware } from './middlewares/correlation.middleware';
+import sequelize from "./db/models/sequelize";
+import Hotel from "./db/models/hotels";
+
 
 const app = express()
 
@@ -25,8 +28,12 @@ app.use(genericErrorHandler);
 console.log("Environment Variables Loaded");
 
 
-app.listen(serverConfig.PORT, () =>{
-    logger.info(`Server is Running on http://localhost:${serverConfig.PORT}`);
-    logger.info(`Press Ctrl+C to Stop the Server`, {"name" : "Hafiz Abdul Qadir"});
+app.listen(serverConfig.PORT, async () => {
+    logger.info(`Server is running on http://localhost:${serverConfig.PORT}`);
+    logger.info(`Press Ctrl+C to stop the server.`);
+
+    await sequelize.authenticate(); // Test the connection to the database
+    logger.info('Database connection has been established successfully.');
+
 });
 
