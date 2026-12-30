@@ -32,7 +32,11 @@ export async function getHotelById(id: number) {
 
 
 export async function getAllHotels() {
-    const hotels = await Hotel.findAll();
+    const hotels = await Hotel.findAll({
+        where: {
+            deletedAt: null
+        }
+    });
 
     if(!hotels){
         logger.error("No Hotels Found");
@@ -41,4 +45,19 @@ export async function getAllHotels() {
 
     logger.info(`Hotels Found : ${hotels.length}`);
     return hotels;
+}
+
+export async function softDeleteHotel(id: number) {
+    const hotel = await Hotel.findByPk(id);
+    
+    if(!hotel){
+        logger.error('Hotel Not Found : ${id}');
+        throw new NotFoundError(`Hotel with id ${id} not found`);
+    }
+
+    hotel.deletedAt = new Date();
+    await hotel.save();
+    logger.info(`Hotel Soft Deleted: ${hotel.id}`);
+    return true;
+
 }

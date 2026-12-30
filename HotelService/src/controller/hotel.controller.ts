@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-import { createHotelService, getAllHotelsService, getHotelByIdService } from "../services/hotel.service";
+import { createHotelService, deleteHotelService, getAllHotelsService, getHotelByIdService } from "../services/hotel.service";
 import { StatusCodes } from "http-status-codes";
 
 export async function createHotelHandler(req: Request, res: Response, next: NextFunction) {
@@ -34,6 +34,19 @@ export async function getAllHotelHandler(req: Request, res: Response, next: Next
     // 2. Send the response
     res.status(StatusCodes.OK).json({
         message: "Hotels found successfully",
+        data: hotelResponse,
+        success: true,
+    });
+}
+
+
+export async function deleteHotelHandler(req: Request, res: Response, next: NextFunction) {
+    // 1. Call the service layer
+    const hotelResponse = await deleteHotelService(Number(req.params.id));
+
+    // 2. Send the response
+    res.status(StatusCodes.OK).json({
+        message: "Hotels Deleted Successfully",
         data: hotelResponse,
         success: true,
     });
