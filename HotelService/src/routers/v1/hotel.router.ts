@@ -1,5 +1,5 @@
 import express from 'express';
-import { createHotelHandler, getHotelByIdHandler } from '../../controller/hotel.controller';
+import { createHotelHandler, getAllHotelHandler, getHotelByIdHandler } from '../../controller/hotel.controller';
 import { validateRequestBody } from '../../validators';
 import { hotelSchema } from '../../validators/hotel.validator';
 
@@ -12,5 +12,7 @@ hotelRouter.post(
 );
 
 hotelRouter.get('/:id', getHotelByIdHandler); // TODO: Resolve this TS compilation issue
+
+hotelRouter.get('/', getAllHotelHandler);
 
 export default hotelRouter;

@@ -29,3 +29,16 @@ export async function getHotelById(id: number) {
 
     return hotel;
 }
+
+
+export async function getAllHotels() {
+    const hotels = await Hotel.findAll();
+
+    if(!hotels){
+        logger.error("No Hotels Found");
+        throw new NotFoundError("No Hotels Found");
+    }
+
+    logger.info(`Hotels Found : ${hotels.length}`);
+    return hotels;
+}
